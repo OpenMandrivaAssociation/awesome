@@ -101,6 +101,9 @@ your screen. No gaps, no overlap.
 
 %prep
 %autosetup -p1
+# check-examples is created only when ldoc is installed. The check target
+# still depends on it, so cmake aborts when the documentation tools are absent.
+sed -i 's/add_dependencies(check check-qa check-examples)/if(TARGET check-examples)\n    add_dependencies(check check-qa check-examples)\nelse()\n    add_dependencies(check check-qa)\nendif()/' CMakeLists.txt
 %cmake -G Ninja \
         -DXDG_CONFIG_DIR:PATH=%{_sysconfdir}/xdg \
         -DCMAKE_BUILD_TYPE=Release
