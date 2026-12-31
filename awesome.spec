@@ -109,6 +109,9 @@ sed -i 's/add_dependencies(check check-qa check-examples)/if(TARGET check-exampl
         -DCMAKE_BUILD_TYPE=Release
 
 %build
+# Ruby 4 ships asciidoctor under vendor_ruby/<abi>. A buildroot load path
+# sometimes contains only the parent directory.
+export RUBYLIB=%{_libdir}/ruby/vendor_ruby/4.0.0:%{_datadir}/ruby/vendor_ruby/4.0.0
 %ninja_build -C build
 
 %install
