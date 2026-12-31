@@ -1,9 +1,9 @@
-%global lua_version 5.4
+%global lua_version 5.5
 
 Summary:	Window manager
 Name:		awesome
 Version:	4.3
-Release:	3
+Release:	4
 License:	GPLv2+
 Group:		Graphical desktop/Other
 Url:		https://awesomewm.org/
@@ -61,7 +61,7 @@ BuildRequires:	pkgconfig(xproto)
 BuildRequires:	pkgconfig(xrandr)
 BuildRequires:	pkgconfig(zlib)
 
-Requires:	lua-lgi
+Requires:	lua-lgi >= 0.9.2-6
 Requires:   luadoc
 Requires:	typelib(cairo)
 Requires:	typelib(Pango)
