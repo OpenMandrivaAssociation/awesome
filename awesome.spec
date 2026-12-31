@@ -61,8 +61,7 @@ BuildRequires:	pkgconfig(xproto)
 BuildRequires:	pkgconfig(xrandr)
 BuildRequires:	pkgconfig(zlib)
 
-Requires:	lua-lgi >= 0.9.2-6
-Requires:   luadoc
+Requires:	lua-lgi >= 0.9.2-8
 Requires:	typelib(cairo)
 Requires:	typelib(Pango)
 Requires:	typelib(PangoCairo)
